@@ -29,6 +29,8 @@ def fetch_tasks():
         # แบ่งข้อมูล
         properties = page["properties"]
 
+        notion_id = page["id"]
+
         task_name = (
             properties["Task Name"]["title"][0]["plain_text"]
             if properties["Task Name"]["title"] else None
@@ -45,6 +47,7 @@ def fetch_tasks():
         )
 
         tasks.append({
+            "notion_id": notion_id,
             "task_name": task_name,
             "status": status,
             "due_date": due_date
